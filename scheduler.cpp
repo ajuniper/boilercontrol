@@ -432,7 +432,7 @@ void Scheduler::readConfig()
 //   if temp < t1 then add min(((temp - t1) * m),limit)
 time_t Scheduler::getWarmup() const {
     time_t w = mBaseWarmup;
-    int temp = tempsensors_get("forecast.low");
+    int temp = tempsensors_get("historic.low");
     if (temp < mAdvanceStartTemp) {
         int adj = round(((float)(mAdvanceStartTemp - temp)) * mAdvanceRate);
         if (adj > mAdvanceLimit) {
@@ -462,8 +462,8 @@ time_t Scheduler::getExtend() const {
 // run hotter
 //   if temp < t2 then use "hot" not "warm"
 bool Scheduler::getBoost() const {
-    int temp = tempsensors_get("forecast.low");
-    return (temp <= mRunHotterTemp);
+    return ((tempsensors_get("historic.low") < mRunHotterTemp) ||
+            (tempsensors_get("forecast.low") < mRunHotterTemp));
 }
 
 // sludge stopper
