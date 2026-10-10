@@ -17,6 +17,7 @@ tempsensor_t temperatures[] = {
     // xxxxxxxxxxxx.tr - max 12 characters due to prefs library
     { "targettemp","Target", &target_temp },
     { "forecast.low", "Forecast", &forecast_low_temp },
+    { "historic.low", "Historic", &historic_low_temp },
     { "boiler.flow", "Flow" },
     { "boiler.rethw", "HWret" },
     { "boiler.retht", "HtRet" }
