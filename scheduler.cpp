@@ -492,7 +492,6 @@ void Scheduler::checkSchedule(int d, int h, int m)
     time_t t = getWarmup();
     time_t w = t;
 
-    struct tm w2;
     time_t now = time(NULL);
     time_t starttime = now;
     time_t c = 0;
@@ -502,15 +501,14 @@ void Scheduler::checkSchedule(int d, int h, int m)
     // if (starttime + warmup) is scheduled on
     time_t t2 = t;
     do {
-        localtime_r(&starttime, &w2);
-        if (mSchedule[w2.tm_wday][w2.tm_hour][w2.tm_min/15] != 0) {
+        if (mSchedule[d][h][m/15] != 0) {
             // we have found a slot which is on within the warmup window
             // so drop in to the next loop
             // remember the first temperature setting to use
             // if we are in the warmup phase then run at the hotter setting if available
             if (starttime == now) {
                 // we found an enabled slot on the first look so we are not in warmup
-                targettemp = mSchedule[w2.tm_wday][w2.tm_hour][w2.tm_min/15];
+                targettemp = mSchedule[d][h][m/15];
             } else {
                 // we are in the warmup phase so run hot
                 targettemp = 2;
@@ -540,22 +538,22 @@ void Scheduler::checkSchedule(int d, int h, int m)
     // TODO there's a bug here if schedule says on and off and on
     // within the warmup window
     // limit on c is to prevent infinite loop if everything is on
-    while ((mSchedule[w2.tm_wday][w2.tm_hour][w2.tm_min/15] != 0) &&
+    while ((mSchedule[d][h][m/15] != 0) &&
            (c < 672)) {
 
         // calculate end time
         ++c;
 
         // bump time breakdown onwards by a 15 minute slot
-        w2.tm_min+=15;
-        if (w2.tm_min >= 60) {
-            w2.tm_min-=60;
-            ++w2.tm_hour;
-            if (w2.tm_hour >= 24) {
-                w2.tm_hour -= 24;
-                ++w2.tm_wday;
-                if (w2.tm_wday >= 7) {
-                    w2.tm_wday -= 7;
+        m+=15;
+        if (m >= 60) {
+            m-=60;
+            ++h;
+            if (h >= 24) {
+                h -= 24;
+                ++d;
+                if (d >= 7) {
+                    d -= 7;
                 }
             }
         }
