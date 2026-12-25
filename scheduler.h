@@ -46,6 +46,8 @@ class Scheduler {
             return mSchedule[d][h][m];
         }
 
+        // args are day of week, current hours, mins
+        // day of week might be remapped for bank holiday
         void checkSchedule(int d, int h, int m);
         void checkSludge(time_t now, time_t currTimer);
         time_t lastChange(); // time of last change, 0 if none pending
