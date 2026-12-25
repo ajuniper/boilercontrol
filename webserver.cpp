@@ -10,6 +10,7 @@
 #include "outputs.h"
 #include "tempsensors.h"
 #include "tempfetcher.h"
+#include <bhfetcher.h>
 
 extern int target_temp;
 
@@ -219,6 +220,8 @@ static String statuspage_processor(const String& var){
     char dt[dt_len];
     ssize_t l = strftime(dt,dt_len,"%F %T",&timeinfo);
     s += dt;
+    s += "</td></tr><tr><td>Bank Holiday?</td><td>";
+    s += BHtoday()?"Yes":"No";
     s += "</td></tr><tr><td>Uptime</td><td>";
     getInterval(s,now-starttime);
     s += "</td></tr></table>";
